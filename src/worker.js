@@ -19,13 +19,14 @@ async function api(request, env, url) {
 
   if (request.method === 'GET') {
     const where = [], args = [], q = url.searchParams;
+    if (q.get('id')) { where.push('id = ?'); args.push(q.get('id')); }
     if (q.get('rr')) { where.push('railroad = ?'); args.push(q.get('rr')); }
     if (q.get('num')) { where.push('unit = ?'); args.push(q.get('num')); }
     if (q.get('md')) { where.push("substr(taken, 6) = ?"); args.push(q.get('md')); }
     if (q.get('geo')) where.push('lat IS NOT NULL');
     const limit = Math.min(Math.max(parseInt(q.get('limit'), 10) || 24, 1), 500);
     const { results } = await env.DB.prepare(
-      `SELECT id, key, author, railroad, unit, model, title, description, city, lat, lng, taken
+      `SELECT id, key, author, railroad, unit, model, title, description, city, lat, lng, taken, created
        FROM photos ${where.length ? 'WHERE ' + where.join(' AND ') : ''}
        ORDER BY id DESC LIMIT ${limit}`).bind(...args).all();
     return json(results.map(r => ({ ...r, url: '/api/img/' + r.key })));
@@ -38,7 +39,7 @@ async function api(request, env, url) {
     const token = (request.headers.get('Authorization') || '').replace('Bearer ', '');
     ({ sub: userId } = await verifyToken(token, {
       secretKey: env.CLERK_SECRET_KEY, authorizedParties: [url.origin] }));
-  } catch { return json({ error: 'Please sign in.' }, 401); }
+  } catch (e) { console.log('Auth failed:', e.reason || e.message); return json({ error: 'Please sign in.' }, 401); }
 
   const form = await request.formData();
   const text = (name, max) => String(form.get(name) || '').trim().slice(0, max);
