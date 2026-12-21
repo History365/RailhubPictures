@@ -4,7 +4,7 @@
     <link href="assets/stylesheet/homepage.css" rel="stylesheet">
     <link href="assets/stylesheet/homepage2.css" rel="stylesheet">
     <link href="assets/stylesheet/locopicture.css" rel="stylesheet">
-    <link href="assets/stylesheet/stylesheet.css" rel="stylesheet"><link href="demo.css" rel="stylesheet"><link rel="icon" type="image/png" href="assets/images/favicon.png"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css"><title>Upload: Location | Railhub Pictures</title></head><body>
+    <link href="assets/stylesheet/stylesheet.css" rel="stylesheet"><link href="demo.css" rel="stylesheet"><link rel="icon" type="image/png" href="assets/images/favicon.png"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css"><title>Upload: Location | Railhub Pictures</title><script src="assets/scripts/railhub-api.js"></script></head><body>
 <script src="demo-header.js"></script>
 <main class="page-content"><div class="container">
 <div class="section-header"><h2>Upload a photo: Location</h2><p>Step 2 of 4. Drop a pin, or just pick the city.</p></div>
@@ -40,4 +40,4 @@ city.addEventListener('change',function(){var c=C[city.value];if(c){if(!mk)map.s
 document.getElementById('clear').onclick=function(){if(mk){map.removeLayer(mk);mk=null}prec('city');show()};
 document.getElementById('exif').onclick=function(){pin([34.3,-117.45]);map.setView([34.3,-117.45],11)};
 document.querySelectorAll('input[name=prec],#hide').forEach(function(e){e.addEventListener('change',show)});show();
-</script></body></html>
+</script><script>Railhub.ready.then(function(c){if(!c.user)location.replace('sign-in.html')});</script></body></html>
