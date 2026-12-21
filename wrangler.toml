@@ -1,0 +1,18 @@
+name = "railhub-pictures"          # must match the Worker name in Cloudflare
+main = "src/worker.js"
+compatibility_date = "2026-12-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "railhub"
+database_id = "cb99cd37-e271-4d0b-a67c-2239523e7ac3"
+
+[[r2_buckets]]
+binding = "PHOTOS"
+bucket_name = "railhub-photos"
+
+[assets]
+directory = "."
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
