@@ -1,0 +1,5 @@
+<!DOCTYPE html><html data-bs-theme="light" lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="assets/stylesheet/stylesheet.css" rel="stylesheet"><link href="demo.css" rel="stylesheet"><title>Sign In | Railhub Pictures</title><script src="assets/scripts/railhub-api.js"></script></head><body>
+<script src="demo-header.js"></script>
+<main class="page-content"><div class="container">
+<div id="clerk" style="display:flex;justify-content:center;padding:2rem 0"></div></div></main>
+<script>Railhub.ready.then(function(c){ if(c.user) location.replace('index.html'); else c.mountSignIn(document.getElementById('clerk'),{signInUrl:'sign-in.html',signUpUrl:'sign-up.html',fallbackRedirectUrl:'index.html'}); });</script></body></html>

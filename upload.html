@@ -1,0 +1,39 @@
+<!DOCTYPE html><html data-bs-theme="light" lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="assets/stylesheet/stylesheet.css" rel="stylesheet"><link href="demo.css" rel="stylesheet"><title>Upload | Railhub Pictures</title><script src="assets/scripts/railhub-api.js"></script></head><body>
+<script src="demo-header.js"></script>
+<main class="page-content"><div class="container">
+<div class="section-header"><h2>Upload a photo</h2></div>
+<form id="up" class="box">
+ <div class="field"><label for="photo">Photo (JPEG or PNG)</label><input type="file" id="photo" accept="image/jpeg,image/png" required></div>
+ <div class="field"><label for="rr">Railroad</label><select id="rr" name="railroad" required><option value="">Select</option><option>UP</option><option>BNSF</option><option>CSX</option><option>NS</option><option>CN</option><option>CPKC</option><option>AMTK</option><option>VIA</option><option>FXE</option></select></div>
+ <div class="field"><label for="unit">Unit number</label><input type="text" id="unit" name="unit" maxlength="12" required></div>
+ <div class="field"><label for="model">Model</label><input type="text" id="model" name="model" maxlength="40"></div>
+ <div class="field"><label for="title">Title</label><input type="text" id="title" name="title" maxlength="100" required></div>
+ <div class="field"><label for="description">Description</label><input type="text" id="description" name="description" maxlength="200"></div>
+ <div class="field"><label for="taken">Date taken</label><input type="date" id="taken" name="taken"></div>
+ <div class="field"><label for="city">City, state</label><input type="text" id="city" name="city" maxlength="80" required></div>
+ <p class="demo-note">Click the map to place a pin (optional).</p><div id="picker"></div>
+ <div class="btn-row"><button class="btn" id="go">Upload</button><span id="msg" role="status"></span></div>
+</form></div></main>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+var $=function(i){return document.getElementById(i)},pin;
+var map=L.map('picker').setView([39.5,-98.5],4);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+map.on('click',function(e){if(pin)pin.setLatLng(e.latlng);else pin=L.marker(e.latlng).addTo(map)});
+Railhub.ready.then(function(c){if(!c.user)location.replace('sign-in.html')});
+async function shrink(file){
+ var img=await createImageBitmap(file),s=Math.min(1,2560/Math.max(img.width,img.height)),c=document.createElement('canvas');
+ c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ return new Promise(function(r){c.toBlob(r,'image/jpeg',.88)})}
+$('up').addEventListener('submit',async function(e){
+ e.preventDefault();$('go').disabled=true;$('msg').textContent='Uploading…';
+ try{
+  var clerk=await Railhub.ready,data=new FormData(this);
+  data.append('photo',await shrink($('photo').files[0]),'photo.jpg');
+  if(pin){data.append('lat',pin.getLatLng().lat);data.append('lng',pin.getLatLng().lng)}
+  var r=await fetch('/api/photos',{method:'POST',headers:{Authorization:'Bearer '+await clerk.session.getToken()},body:data});
+  if(!r.ok)throw new Error((await r.json().catch(function(){return{}})).error||'Upload failed');
+  location.href=Railhub.link({railroad:$('rr').value,unit:$('unit').value.trim()});
+ }catch(err){$('msg').textContent=err.message;$('go').disabled=false}
+});
+</script></body></html>

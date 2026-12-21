@@ -1,0 +1,51 @@
+<!DOCTYPE html><html data-bs-theme="light" lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><!-- Older sheets first; stylesheet.css goes last and has the final say -->
+    <link href="assets/stylesheet/stylesheet_1.css" rel="stylesheet">
+    <link href="assets/stylesheet/styles.css" rel="stylesheet">
+    <link href="assets/stylesheet/homepage.css" rel="stylesheet">
+    <link href="assets/stylesheet/homepage2.css" rel="stylesheet">
+    <link href="assets/stylesheet/locopicture.css" rel="stylesheet">
+    <link href="assets/stylesheet/stylesheet.css" rel="stylesheet"><link href="demo.css" rel="stylesheet"><link rel="icon" type="image/png" href="assets/images/favicon.png"><title>UP 8916 | Railhub Pictures</title><script src="assets/scripts/railhub-api.js"></script></head><body>
+<script src="demo-header.js"></script>
+<main class="page-content"><div class="container">
+<p class="crumbs"><a href="index.html">Home</a><span>/</span><a href="railroadList.html">Union Pacific</a><span>/</span><a href="#">SD70M</a><span>/</span>UP 8916</p>
+<div class="unit-head"><h1>UP 8916</h1><span class="sub">Union Pacific &middot; EMD SD70M</span><span class="badge b-run">In service</span></div>
+<p class="demo-note" style="margin:-.5rem 0 1rem">Sample data for layout only.</p>
+<div class="unit-grid">
+ <section class="box"><h3>At a glance</h3>
+  <dl class="facts">
+   <div><dt>Unit number</dt><dd>UP 8916</dd></div>
+   <div><dt>Serial number</dt><dd>1234567-1</dd></div>
+   <div><dt>Built</dt><dd>March 2005</dd></div>
+   <div><dt>Builder</dt><dd>EMD, London ON</dd></div>
+   <div><dt>Built as</dt><dd>UP 8916</dd></div>
+   <div><dt>Order number</dt><dd>12345</dd></div>
+   <div><dt>Owner</dt><dd>Union Pacific</dd></div>
+   <div><dt>Photos</dt><dd>42 &middot; <a href="map.html?unit=8916">view on map</a></dd></div>
+  </dl></section>
+ <section class="box"><h3>Disposition</h3>
+  <p><span class="badge b-run">In service</span></p>
+  <div class="dispo-line"><span>Since</span><span>2005</span></div>
+  <div class="dispo-line"><span>Where</span><span>Union Pacific, Omaha NE</span></div>
+  <div class="dispo-line"><span>Note</span><span>Assigned to Powder River Basin coal service</span></div>
+  <div class="dispo-line"><span>Source</span><span><a href="#">Roster entry</a></span></div>
+ </section>
+</div>
+<div class="unit-grid">
+ <section class="box"><h3>Number history</h3>
+  <ol class="timeline">
+   <li class="now"><strong>UP 8916</strong><small>Union Pacific &middot; 2012 &ndash; present</small></li>
+   <li><strong>UP 8231</strong><small>Union Pacific &middot; 2005 &ndash; 2012 (as built)</small></li>
+  </ol></section>
+ <section class="box"><h3>All disposition badges</h3>
+  <div class="legend"><span class="badge b-run">In service</span><span class="badge b-store">Stored</span><span class="badge b-pres">Preserved</span><span class="badge b-scrap">Scrapped</span><span class="badge b-wreck">Wrecked</span><span class="badge b-unk">Unknown</span></div>
+  <p class="demo-note">A unit keeps a history of dispositions, and the latest one shows here.</p></section>
+</div>
+<section><div class="section-header"><h2>Photos of UP 8916</h2><p>Newest first, based on the date taken</p></div>
+<div class="toolbar"><label for="sort">Sort</label><select id="sort"><option>Newest</option><option>Oldest</option><option>Most viewed</option></select></div>
+<div class="photo-grid" id="unit-photos"></div></section>
+</div></main><script>
+var q=new URLSearchParams(location.search),rr=q.get('rr')||'UP',num=q.get('num')||'8916';
+if(rr+num!=='UP8916'){document.querySelectorAll('.unit-grid,.crumbs,.unit-head .sub,.unit-head .badge').forEach(function(e){e.remove()});
+ var name=rr+' '+num;document.title=name+' | Railhub Pictures';document.querySelector('h1').textContent=name;document.querySelector('.section-header h2').textContent='Photos of '+name;}
+Railhub.grid('unit-photos','limit=100&rr='+encodeURIComponent(rr)+'&num='+encodeURIComponent(num));
+</script></body></html>

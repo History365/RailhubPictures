@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html data-bs-theme="light" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#ffffff">
+    <title>Home | Railhub Pictures</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Older sheets first; stylesheet.css goes last and has the final say -->
+    <link href="assets/stylesheet/stylesheet_1.css" rel="stylesheet">
+    <link href="assets/stylesheet/styles.css" rel="stylesheet">
+    <link href="assets/stylesheet/homepage.css" rel="stylesheet">
+    <link href="assets/stylesheet/homepage2.css" rel="stylesheet">
+    <link href="assets/stylesheet/locopicture.css" rel="stylesheet">
+    <link href="assets/stylesheet/stylesheet.css" rel="stylesheet">
+    <link rel="icon" type="image/png" href="assets/images/favicon.png">
+    <script src="assets/scripts/theme-cookie.js"></script>
+    <script src="assets/scripts/footer-fixed.js" defer></script>
+    <script
+      async
+      crossorigin="anonymous"
+      data-clerk-publishable-key="pk_test_Y29tbXVuYWwtY2F0LTI1LmNsZXJrLmFjY291bnRzLmRldiQ"
+      src="https://communal-cat-25.clerk.accounts.dev/npm/@clerk/clerk-js@5/dist/clerk.browser.js"
+      type="text/javascript">
+    </script>
+    <script src="assets/scripts/railhub-api.js"></script>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+<div class="page-wrapper">
+    <header style="padding: 0.55rem 0; background: var(--header-background, #fff); position: fixed; top: 0; left: 0; width: 100%; z-index: 1000; font-family: 'Inter', Helvetica, Arial, sans-serif; box-shadow: 0 1px 3px var(--shadow-color, rgba(0,0,0,0.08)); border-bottom: 1px solid var(--border-color, #eee); box-sizing: border-box;" role="banner">
+        <div style="display: flex; flex-direction: column; max-width: 1400px; margin: 0 auto; padding: 0 1.25rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem;">
+                <a href="index.html" style="display: flex; align-items: center;">
+                    <img src="assets/images/logos/logo.jpg" alt="Railhub Pictures Logo" style="max-width: 190px; height: auto;">
+                </a>
+                <div style="display: flex; align-items: center; gap: 1.25rem;">
+                    <span style="color: var(--secondary-text, #666); font-size: var(--fs-base);" id="userInfo"></span>
+                    <script>
+                        var today = new Date();
+                        var dd = String(today.getDate()).padStart(2, '0');
+                        var mm = String(today.getMonth() + 1).padStart(2, '0');
+                        var yyyy = today.getFullYear();
+                        document.write('<span style="color: var(--secondary-text, #666);">' + mm + '/' + dd + '/' + yyyy + '</span>');
+                    </script>
+                    <div style="display: flex; gap: 0.5rem;" id="auth-buttons">
+                        <a href="sign-in.html" style="color: var(--button-text, #fff); text-decoration: none; font-weight: 500; font-size: var(--fs-base); background: var(--button-background, #444); padding: 0.4em 0.85em; border-radius: 6px;">Sign In</a>
+                        <a href="sign-up.html" style="color: var(--button-text, #fff); text-decoration: none; font-weight: 500; font-size: var(--fs-base); background: var(--button-background, #444); padding: 0.4em 0.85em; border-radius: 6px;">Sign Up</a>
+                    </div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <nav style="display: flex; gap: 1.75rem;" role="navigation" aria-label="Main Navigation">
+                    <a href="index.html" style="color: var(--nav-text, #444); text-decoration: none; font-weight: 500; font-size: var(--fs-base);" aria-current="page">Home</a>
+                    <a href="newestphotos.html" style="color: var(--nav-text, #444); text-decoration: none; font-weight: 500; font-size: var(--fs-base);">Recent Photos</a>
+                    <a href="albums.html" style="color: var(--nav-text, #444); text-decoration: none; font-weight: 500; font-size: var(--fs-base);">Albums</a>
+                    <a href="rosters.html" style="color: var(--nav-text, #444); text-decoration: none; font-weight: 500; font-size: var(--fs-base);">Rosters</a>
+                </nav>
+                <div style="display: flex; gap: 0.75rem; align-items: center; margin-left: 2rem;">
+                    <form action="search.html" method="get" style="display: flex; gap: 0.5rem;" role="search" aria-label="Site Search">
+                        <label for="site-search" class="visually-hidden">Search the site</label>
+                        <input type="text" id="site-search" name="q" placeholder="Search..." autocomplete="off" style="padding: 0.45em 0.75em; border: 1px solid var(--input-border, #eee); border-radius: 6px; font-size: var(--fs-base); width: 160px; background: var(--input-background, #f5f5f5); color: var(--text-color, #444); font-family: 'Inter', sans-serif;">
+                        <button type="submit" style="background: var(--button-background, #444); color: var(--button-text, #fff); border: none; padding: 0.45em 0.85em; border-radius: 6px; font-size: var(--fs-base); cursor: pointer; font-family: 'Inter', sans-serif; font-weight: 500;">Search</button>
+                    </form>
+                    <a href="upload.html" role="button" aria-label="Upload new photos" style="color: var(--button-text, #fff); text-decoration: none; font-weight: 500; font-size: var(--fs-base); background: var(--button-background, #444); padding: 0.45em 0.9em; border-radius: 6px; display: inline-flex; align-items: center; gap: 0.35rem;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        Upload
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="page-content">
+    <!-- Hero: featured photo + welcome -->
+    <section class="home-hero" aria-labelledby="featured-heading">
+        <div class="container home-hero-grid">
+            <h2 id="featured-heading" class="visually-hidden">Featured photo and welcome</h2>
+            <article class="featured-photo">
+                <div class="featured-label">Featured Photo</div>
+                <a class="featured-link" id="featured-link" href="newestphotos.html">
+                    <img id="featured-img" src="http://www.railpictures.ca/wp-content/uploads/2017/02/VIA677624June1988-26-St-Lambert-1280x844.jpg" alt="Featured railroad photo">
+                    <div class="featured-placeholder" id="featured-placeholder" hidden>No featured photo yet.</div>
+                </a>
+                <div class="featured-caption" id="featured-caption">
+                    <time class="featured-date" id="featured-date" datetime="1988-06-24">06/24/1988</time>
+                    <div class="featured-info"><a id="featured-title" href="newestphotos.html">Photo Title</a><span aria-hidden="true"> · </span><a id="featured-author" href="http://www.railpictures.ca/author/eull">John Eull</a></div>
+                </div>
+            </article>
+            <aside class="home-side">
+                <div class="side-card welcome-card">
+                    <h3>Welcome to Railhub Pictures</h3>
+                    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+                    <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident.</p>
+                </div>
+            </aside>
+        </div>
+    </section>
+
+    <!-- Quick actions -->
+    <section class="quick-actions" aria-label="Quick actions">
+        <div class="container">
+            <div class="action-bar">
+                <button type="button" id="random-photo" class="action-btn">Random Photo</button>
+                <a href="photoCalendar.html" class="action-btn">Photos by Date</a>
+                <a href="map.html" class="action-btn">Photo Map</a>
+                <a href="search.html" class="action-btn">Advanced Search</a>
+                <a href="unit.html" class="action-btn">Demo: Unit Page</a>
+                <a href="upload-location.html" class="action-btn">Demo: Upload Location</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Latest photos -->
+    <section class="latest-section" aria-labelledby="latest-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="latest-heading">Latest Photos</h2>
+                <p>Newest uploads from the community</p>
+            </div>
+            <div class="photo-grid" id="latest-photos"><p class="grid-empty">Loading…</p></div>
+            <div class="view-all-button"><a href="newestphotos.html">View All Recent Photos</a></div>
+        </div>
+    </section>
+
+    <!-- On this day -->
+    <section class="on-this-day-section" aria-labelledby="otd-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="otd-heading">On This Day</h2>
+                <p>Photos taken on today's date in years past</p>
+            </div>
+            <div class="photo-grid" id="on-this-day"><p class="grid-empty">Loading…</p></div>
+        </div>
+    </section>
+
+    <!-- Browse By Railroad -->
+    <section class="railroad-showcase" aria-labelledby="major-railroads-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="major-railroads-heading">Major Railroads</h2>
+                <p>Find photos from North America's largest railroads</p>
+            </div>
+            <div class="railroad-grid" role="list">
+                <a href="Railroadid=UP.html" class="railroad-card" role="listitem" aria-labelledby="up-heading">
+                    <img src="assets/images/railroads/up.jpg" class="railroad-card-image" alt="Union Pacific locomotive" width="300" height="200">
+                    <div class="railroad-card-content">
+                        <h3 id="up-heading">Union Pacific</h3>
+                        <p>Western United States</p>
+                    </div>
+                </a>
+                <a href="Railroadid=BNSF.html" class="railroad-card" role="listitem" aria-labelledby="bnsf-heading">
+                    <img src="assets/images/railroads/bnsf.jpg" class="railroad-card-image" alt="BNSF Railway locomotive" width="300" height="200">
+                    <div class="railroad-card-content">
+                        <h3 id="bnsf-heading">BNSF Railway</h3>
+                        <p>Western & Central US</p>
+                    </div>
+                </a>
+                <a href="Railroadid=CSX.html" class="railroad-card" role="listitem" aria-labelledby="csx-heading">
+                    <img src="assets/images/railroads/csx.jpg" class="railroad-card-image" alt="CSX Transportation locomotive" width="300" height="200">
+                    <div class="railroad-card-content">
+                        <h3 id="csx-heading">CSX Transportation</h3>
+                        <p>Eastern United States</p>
+                    </div>
+                </a>
+                <a href="Railroadid=NS.html" class="railroad-card" role="listitem" aria-labelledby="ns-heading">
+                    <img src="assets/images/railroads/ns.jpg" class="railroad-card-image" alt="Norfolk Southern locomotive" width="300" height="200">
+                    <div class="railroad-card-content">
+                        <h3 id="ns-heading">Norfolk Southern</h3>
+                        <p>Eastern United States</p>
+                    </div>
+                </a>
+            </div>
+            <div class="view-all-button">
+                <a href="railroadList.html" aria-label="View complete list of all railroads">View All Railroads</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Browse By Category -->
+    <section class="category-browse" aria-labelledby="categories-heading">
+        <div class="container">
+            <div class="section-header">
+                <h2 id="categories-heading">Browse By Category</h2>
+                <p>Find exactly what you're looking for</p>
+            </div>
+            <div class="category-grid">
+                <!-- Locomotive Models -->
+                <div class="category-card">
+                    <h3 id="locomotive-models-heading">Locomotive Models</h3>
+                    <ul class="category-list" aria-labelledby="locomotive-models-heading">
+                        <li><a href="search.html?model=SD70ACe" aria-label="Search for SD70ACe locomotives">SD70ACe</a></li>
+                        <li><a href="search.html?model=ES44AC" aria-label="Search for ES44AC locomotives">ES44AC</a></li>
+                        <li><a href="search.html?model=SD40-2" aria-label="Search for SD40-2 locomotives">SD40-2</a></li>
+                        <li><a href="search.html?model=GP38-2" aria-label="Search for GP38-2 locomotives">GP38-2</a></li>
+                        <li><a href="search.html?model=ET44AC" aria-label="Search for ET44AC locomotives">ET44AC</a></li>
+                        <li><a href="search.html?model=AC4400CW">AC4400CW</a></li>
+                        <li class="view-all"><a href="search.html?modeltype=all">View All Models →</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Locations -->
+                <div class="category-card">
+                    <h3>Popular Locations</h3>
+                    <ul class="category-list">
+                        <li><a href="search.html?location=Cajon Pass">Cajon Pass, CA</a></li>
+                        <li><a href="search.html?location=Tehachapi Loop">Tehachapi Loop, CA</a></li>
+                        <li><a href="search.html?location=Horseshoe Curve">Horseshoe Curve, PA</a></li>
+                        <li><a href="search.html?location=Chicago">Chicago, IL</a></li>
+                        <li><a href="search.html?location=Donner Pass">Donner Pass, CA</a></li>
+                        <li><a href="search.html?location=Denver">Denver, CO</a></li>
+                        <li class="view-all"><a href="search.html?location=all">View All Locations →</a></li>
+                    </ul>
+                </div>
+
+                <!-- States -->
+                <div class="category-card">
+                    <h3>Browse by State</h3>
+                    <ul class="category-list">
+                        <li><a href="search.html?state=California">California</a></li>
+                        <li><a href="search.html?state=Pennsylvania">Pennsylvania</a></li>
+                        <li><a href="search.html?state=Illinois">Illinois</a></li>
+                        <li><a href="search.html?state=Texas">Texas</a></li>
+                        <li><a href="search.html?state=Colorado">Colorado</a></li>
+                        <li class="view-all"><a href="search.html?state=all">View All States →</a></li>
+                    </ul>
+                </div>
+
+                <!-- Time Period -->
+                <div class="category-card">
+                    <h3>Browse by Time</h3>
+                    <ul class="category-list">
+                        <li><a href="search.html?era=2020s">2020s</a></li>
+                        <li><a href="search.html?era=2010s">2010s</a></li>
+                        <li><a href="search.html?era=2000s">2000s</a></li>
+                        <li><a href="search.html?era=1990s">1990s</a></li>
+                        <li><a href="search.html?era=1980s">1980s</a></li>
+                        <li><a href="search.html?era=1970s">1970s</a></li>
+                        <li class="view-all"><a href="search.html?era=all">View All Eras →</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    </main><!-- End of page-content -->
+    
+    <!-- Footer will be inserted by footer-fixed.js -->
+
+
+    <!-- Keeps <main> flush under the fixed header, whatever height the header ends up being -->
+    <script>
+        (function () {
+            var header = document.querySelector('header');
+            if (!header) return;
+            function setHeaderHeight() {
+                document.documentElement.style.setProperty('--header-h', header.offsetHeight + 'px');
+            }
+            setHeaderHeight();
+            window.addEventListener('load', setHeaderHeight);
+            window.addEventListener('resize', setHeaderHeight);
+            if (window.ResizeObserver) new ResizeObserver(setHeaderHeight).observe(header);
+        })();
+    </script>
+
+    <!-- Bootstrap JS -->
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Date Display and UI Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set current date in the header
+            const today = new Date();
+            const options = { month: '2-digit', day: '2-digit', year: 'numeric' };
+            const formattedDate = today.toLocaleDateString('en-US', options);
+            
+            // Update mobile date display
+            const mobileDateElement = document.getElementById('mobile-header-date');
+            if (mobileDateElement && !mobileDateElement.innerHTML.trim()) {
+                mobileDateElement.textContent = formattedDate;
+            }
+            
+            // Handle footer styling if needed
+            setTimeout(function() {
+                const footer = document.querySelector('.site-footer');
+                if (footer) {
+                    footer.classList.add('mt-4');
+                }
+            }, 100);
+            
+            // Direct theme toggle setup
+            document.addEventListener('click', function(e) {
+                // Find clicked element with data-toggle-theme attribute
+                let target = e.target;
+                while (target && !target.hasAttribute('data-toggle-theme')) {
+                    if (target.parentElement) {
+                        target = target.parentElement;
+                    } else {
+                        break;
+                    }
+                }
+                
+                // If we found a theme toggle button
+                if (target && target.hasAttribute('data-toggle-theme')) {
+                    e.preventDefault();
+                    const currentTheme = document.documentElement.getAttribute('data-bs-theme') || 'light';
+                    const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+                    
+                    // Apply the new theme
+                    document.documentElement.setAttribute('data-bs-theme', newTheme);
+                    
+                    // Update body classes
+                    if (newTheme === 'dark') {
+                        document.body.classList.add('dark-theme');
+                        document.body.classList.remove('light-theme');
+                    } else {
+                        document.body.classList.remove('dark-theme');
+                        document.body.classList.add('light-theme');
+                    }
+                    
+                    // Save to localStorage
+                    localStorage.setItem('railhub-theme', newTheme);
+                    console.log('Theme set to', newTheme);
+                    
+                    // Update all toggle buttons
+                    updateThemeToggles(newTheme);
+                }
+            });
+            
+            // Function to update all theme toggle buttons
+            function updateThemeToggles(theme) {
+                const toggles = document.querySelectorAll('[data-toggle-theme]');
+                toggles.forEach(toggle => {
+                    const lightIcon = toggle.querySelector('.theme-light-icon, .sun-icon');
+                    const darkIcon = toggle.querySelector('.theme-dark-icon, .moon-icon');
+                    
+                    if (theme === 'dark') {
+                        if (lightIcon) lightIcon.style.display = 'inline-block';
+                        if (darkIcon) darkIcon.style.display = 'none';
+                    } else {
+                        if (lightIcon) lightIcon.style.display = 'none';
+                        if (darkIcon) darkIcon.style.display = 'inline-block';
+                    }
+                });
+            }
+            
+            // Apply theme from localStorage on page load
+            const savedTheme = localStorage.getItem('railhub-theme');
+            if (savedTheme) {
+                document.documentElement.setAttribute('data-bs-theme', savedTheme);
+                if (savedTheme === 'dark') {
+                    document.body.classList.add('dark-theme');
+                    document.body.classList.remove('light-theme');
+                } else {
+                    document.body.classList.remove('dark-theme');
+                    document.body.classList.add('light-theme');
+                }
+                updateThemeToggles(savedTheme);
+            }
+        });
+    </script>
+    
+    <!-- Cloudflare Pages Analytics -->
+    <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f241e05c96544681a1d25bb8679ad028"}'></script>
+</div><!-- End of page-wrapper -->
+</body>
+</html>

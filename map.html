@@ -1,0 +1,35 @@
+<!DOCTYPE html><html data-bs-theme="light" lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><!-- Older sheets first; stylesheet.css goes last and has the final say -->
+    <link href="assets/stylesheet/stylesheet_1.css" rel="stylesheet">
+    <link href="assets/stylesheet/styles.css" rel="stylesheet">
+    <link href="assets/stylesheet/homepage.css" rel="stylesheet">
+    <link href="assets/stylesheet/homepage2.css" rel="stylesheet">
+    <link href="assets/stylesheet/locopicture.css" rel="stylesheet">
+    <link href="assets/stylesheet/stylesheet.css" rel="stylesheet"><link href="demo.css" rel="stylesheet"><link rel="icon" type="image/png" href="assets/images/favicon.png"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css"><title>Photo Map | Railhub Pictures</title><script src="assets/scripts/railhub-api.js"></script></head><body>
+<script src="demo-header.js"></script>
+<main class="page-content"><div class="container">
+<div class="section-header"><h2>Photo Map</h2><p>Where photos were taken. Solid dots are exact pins; dashed circles use the city.</p></div>
+<div class="toolbar">
+ <select id="f-rr" aria-label="Railroad"><option value="">All railroads</option><option>UP</option><option>BNSF</option><option>CSX</option><option>NS</option></select>
+ <select id="f-era" aria-label="Era"><option value="">All eras</option><option value="2020">2020s</option><option value="2010">2010s</option><option value="2000">2000s</option><option value="1960">1960s</option></select>
+ <label><input type="checkbox" id="f-exact"> Exact pins only</label>
+ <span><span class="dot exact"></span>Exact <span class="dot city" style="margin-left:.6rem"></span>City</span>
+ <span id="count" class="demo-note"></span>
+</div>
+<div id="map"></div>
+<p class="demo-note">Showing the 500 newest mapped photos.</p>
+</div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script>
+var P=[];
+var map=L.map('map').setView([39.5,-98.5],4);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+var cl=L.markerClusterGroup();map.addLayer(cl);
+function draw(){cl.clearLayers();var rr=document.getElementById('f-rr').value,era=+document.getElementById('f-era').value,ex=document.getElementById('f-exact').checked,n=0;
+ P.forEach(function(p){if(rr&&p[1]!=rr)return;if(era&&(p[2]<era||p[2]>=era+10))return;if(ex&&!p[5])return;n++;
+  var m=L.circleMarker([p[3],p[4]],p[5]?{radius:8,color:'#2b6cb0',fillColor:'#2b6cb0',fillOpacity:.9}:{radius:9,color:'#2b6cb0',fillOpacity:0,dashArray:'3 3',weight:2});
+  m.bindPopup('<strong>'+p[0]+'</strong><br>'+p[2]+' &middot; '+(p[5]?'exact pin':'city only')+'<br><a href="'+p[6]+'">Open unit page</a>');cl.addLayer(m);});
+ document.getElementById('count').textContent=n+' photos shown';}
+['f-rr','f-era','f-exact'].forEach(function(i){document.getElementById(i).addEventListener('change',draw)});draw();
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return '&#'+c.charCodeAt(0)+';'})}
+Railhub.get('geo=1&limit=500').then(function(list){P=list.map(function(p){return[esc(p.title),p.railroad,+(p.taken||'0').slice(0,4)||'?',p.lat,p.lng,1,Railhub.link(p)]});draw()});
+</script></body></html>

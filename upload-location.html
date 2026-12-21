@@ -1,0 +1,43 @@
+<!DOCTYPE html><html data-bs-theme="light" lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><!-- Older sheets first; stylesheet.css goes last and has the final say -->
+    <link href="assets/stylesheet/stylesheet_1.css" rel="stylesheet">
+    <link href="assets/stylesheet/styles.css" rel="stylesheet">
+    <link href="assets/stylesheet/homepage.css" rel="stylesheet">
+    <link href="assets/stylesheet/homepage2.css" rel="stylesheet">
+    <link href="assets/stylesheet/locopicture.css" rel="stylesheet">
+    <link href="assets/stylesheet/stylesheet.css" rel="stylesheet"><link href="demo.css" rel="stylesheet"><link rel="icon" type="image/png" href="assets/images/favicon.png"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.Default.css"><title>Upload: Location | Railhub Pictures</title></head><body>
+<script src="demo-header.js"></script>
+<main class="page-content"><div class="container">
+<div class="section-header"><h2>Upload a photo: Location</h2><p>Step 2 of 4. Drop a pin, or just pick the city.</p></div>
+<div class="form-grid">
+ <section class="box">
+  <div id="picker"></div>
+  <div class="btn-row"><button type="button" class="btn alt" id="exif">Use GPS from photo</button><button type="button" class="btn alt" id="clear">Clear pin</button></div>
+  <p class="demo-note">Click the map to drop a pin, then drag it to adjust. Scanned slides have no GPS, so use the pin or the city.</p>
+ </section>
+ <section class="box">
+  <div class="field"><label for="city">City or town (required)</label><input type="text" id="city" list="cities" placeholder="Start typing..." autocomplete="off"><datalist id="cities"></datalist></div>
+  <div class="field"><label>How exact is this location?</label>
+   <div class="radios"><label><input type="radio" name="prec" value="exact"> Exact</label><label><input type="radio" name="prec" value="nearby"> Nearby</label><label><input type="radio" name="prec" value="city" checked> City only</label><label><input type="radio" name="prec" value="region"> Region only</label></div></div>
+  <div class="field"><label for="where">Where exactly? (optional)</label><input type="text" id="where" placeholder="e.g. yard east of the depot"></div>
+  <label class="radios"><input type="checkbox" id="hide"> Show only the city on the public map</label>
+  <h3 style="margin-top:1rem">Will be saved as</h3><div class="readout" id="out"></div>
+  <div class="btn-row"><button type="button" class="btn">Continue</button><a class="btn alt" href="map.html" style="text-decoration:none">See the photo map</a></div>
+ </section>
+</div></div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/leaflet.markercluster.js"></script>
+<script>
+var C={"Cajon Pass, CA":[34.31,-117.46],"Tehachapi, CA":[35.13,-118.45],"Donner Pass, CA":[39.32,-120.33],"Altoona, PA":[40.52,-78.4],"Chicago, IL":[41.88,-87.63],"Denver, CO":[39.74,-104.99],"Cheyenne, WY":[41.14,-104.82],"Boise, ID":[43.62,-116.2]};
+var dl=document.getElementById('cities');Object.keys(C).forEach(function(k){var o=document.createElement('option');o.value=k;dl.appendChild(o)});
+var map=L.map('picker').setView([39.5,-98.5],4),mk=null,city=document.getElementById('city');
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+function prec(v){document.querySelector('input[name=prec][value='+v+']').checked=true}
+function pin(ll){if(!mk){mk=L.marker(ll,{draggable:true}).addTo(map);mk.on('dragend',function(){prec('exact');show()})}else mk.setLatLng(ll);prec('exact');show()}
+function show(){var p=document.querySelector('input[name=prec]:checked').value,c=C[city.value],ll=mk?mk.getLatLng():null,src=ll?'pin':(c?'city centre':'none');
+ var lat=ll?ll.lat:(c?c[0]:null),lng=ll?ll.lng:(c?c[1]:null);if(!ll&&c&&p==='exact')p='city';
+ document.getElementById('out').textContent=JSON.stringify({city:city.value||null,lat:lat&&+lat.toFixed(5),lng:lng&&+lng.toFixed(5),precision:p,source:src,public_city_only:document.getElementById('hide').checked},null,1)}
+map.on('click',function(e){pin(e.latlng)});
+city.addEventListener('change',function(){var c=C[city.value];if(c){if(!mk)map.setView(c,10);prec(mk?'exact':'city')}show()});
+document.getElementById('clear').onclick=function(){if(mk){map.removeLayer(mk);mk=null}prec('city');show()};
+document.getElementById('exif').onclick=function(){pin([34.3,-117.45]);map.setView([34.3,-117.45],11)};
+document.querySelectorAll('input[name=prec],#hide').forEach(function(e){e.addEventListener('change',show)});show();
+</script></body></html>
